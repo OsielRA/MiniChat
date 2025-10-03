@@ -10,59 +10,17 @@
     <h1 class="mt-5">MiniChat</h1>
     <hr>
 
-    <form action="" id="miFormulario">
-        <div class="row">
-            <div class="col-8">
-                <input type="text" id="txtMensaje" placeholder="Mensaje" class="form-control">
-            </div>
-            <div class="col-4">
-                <button type="submit" class="btn btn-primary">
-                    Enviar
-                </button>
-            </div>
-        </div>
-    </form>
-
-    <div class="row">
-        <div class="col">
-            <ul id="misMensajes" class="mt-2">
-            </ul>
-        </div>
-    </div>
-
-
+    <h1>Acceso Denegado</h1>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js" integrity="sha512-8BHxHDLsOHx+flIrQ0DrZcea7MkHqRU5GbTHmbdzMRnAaoCIkZ97PqZcXJkKZckMMhqfoeaJE+DNUVuyoQsO3Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-        const socket = io('https://react-socket-server-550d68eeae68.herokuapp.com/');
-        
-        // Referencias del DOM
-        const formulario  = document.querySelector('#miFormulario')
-        const mensajes    = document.querySelector('#misMensajes')
-        const txtMensaje  = document.querySelector('#txtMensaje')
-
-        formulario.addEventListener('submit', (event) => {
-            event.preventDefault()
-            const texto = txtMensaje.value
-            socket.emit('mensaje-para-servidor', {
-                texto
-            })
-            txtMensaje.value = ''
-        })
-
-        socket.on('mensaje-del-servidor', (data) =>  {
-            mensajes.innerHTML += `<li>${data.texto}</li>`
-        })
-        
-        // socket.on('mensaje-bienvenida', (data) => {
-        //     console.log('data', data)
+        const socket = io('http://localhost:3000');
+        // socket.on('connect', (data) => {
+        //     console.log('Conectado');
         // })
-        // setTimeout(() => {
-        //     socket.emit('mensaje-cliente', {
-        //         msg: 'Cliente',
-        //         nombre: 'El mas perron aqui'
-        //     })
-        // }, 2000)
+        socket.on('mensaje-del-servidor', (data) => {
+            // Callback a ejecutar
+        })
     </script>
 </body>
 </html>
